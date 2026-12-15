@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>esKale — Cuisines & design d'intérieur sur mesure à Caen</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="esKale — Cuisines &amp; design d&#x27;intérieur sur mesure à Caen">
+<meta property="og:description" content="esKale, cuisiniste et designer d&#x27;intérieur à Caen : cuisines sur mesure, ameublement, décoration et boutique. Showroom 4 allée de la Verte Vallée. 5/5 sur Google.">
+<meta property="og:image" content="https://sanju12211.github.io/eskale-preview/media/showroom.webp">
+<meta property="og:url" content="https://sanju12211.github.io/eskale-preview/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="esKale, cuisiniste et designer d'intérieur à Caen : cuisines sur mesure, ameublement, décoration et boutique. Showroom 4 allée de la Verte Vallée. 5/5 sur Google.">
+<link rel="icon" type="image/png" href="media/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0a08;
+    --gold: #E9B469;
+    --gold-bright: #f1c485;
+    --text: #f4ede3;
+    --text-dim: rgba(244, 237, 227, 0.64);
+    --line: rgba(244, 237, 227, 0.12);
+    --serif: "Cormorant Garamond", Georgia, serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: auto; }
+  body { background: var(--bg); color: var(--text); font-family: Poppins, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  em { font-style: italic; color: var(--gold); }
+
+  /* ── loader ── */
+  #loader { position: fixed; inset: 0; z-index: 100; background: var(--bg); display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 30px; transition: opacity .8s ease; }
+  #loader.done { opacity: 0; pointer-events: none; }
+  #loader img { width: 170px; opacity: .95; }
+  #loader .bar { width: 180px; height: 1px; background: rgba(233, 180, 105, .2); overflow: hidden; position: relative; }
+  #loader .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: var(--gold); display: block; transition: width .2s ease; }
+
+  /* ── nav (light during the film, solid after it) ── */
+  #brandnav { position: fixed; top: 0; left: 0; right: 0; z-index: 80; display: flex; align-items: center; justify-content: space-between;
+    gap: 24px; padding: 22px 5vw; transition: background .5s ease, padding .5s ease; }
+  #brandnav .logo img { height: 42px; display: block; transition: opacity .5s ease; }
+  #brandnav.start .logo img { opacity: 0; }
+  #brandnav .links { display: flex; gap: 2.2vw; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+  #brandnav a.l { color: var(--text-dim); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; transition: color .25s; }
+  #brandnav a.l:hover { color: var(--text); }
+  #brandnav .right { display: flex; align-items: center; gap: 22px; }
+  #brandnav .tel { color: var(--text-dim); font-size: 13px; letter-spacing: .06em; }
+  #brandnav .navcta { border: 1px solid rgba(233, 180, 105, .75); padding: 11px 20px; font-size: 12px; letter-spacing: .16em;
+    text-transform: uppercase; color: var(--text); transition: background .3s; }
+  #brandnav .navcta:hover { background: rgba(233, 180, 105, .16); }
+  #brandnav.solid { background: rgba(12, 10, 8, .82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); padding: 14px 5vw;
+    border-bottom: 1px solid var(--line); }
+  #brandnav.solid .links { opacity: 1; pointer-events: auto; }
+
+  /* ── scroll stage ── */
+  /* slow, contemplative pace: each room needs about 6-7 screens of scrolling
+     so the furnishing can be watched (one mouse-wheel notch ≈ 1.7 frames) */
+  #track { height: 3600vh; position: relative; }
+  .cap-full { inset: 0; background: radial-gradient(ellipse 70% 70% at 50% 50%, rgba(12, 10, 8, .62), rgba(12, 10, 8, .35)); text-shadow: none; }
+  #stage { position: sticky; top: 0; height: 100vh; width: 100%; overflow: hidden; }
+  #film { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #vignette { position: absolute; inset: 0; z-index: 5; pointer-events: none; background:
+      linear-gradient(to top, rgba(12, 10, 8, .9) 0%, rgba(12, 10, 8, .38) 27%, transparent 50%),
+      linear-gradient(to bottom, rgba(12, 10, 8, .62) 0%, transparent 18%),
+      radial-gradient(ellipse 78% 78% at 50% 50%, transparent 58%, rgba(12, 10, 8, .6) 100%); }
+
+  /* ── captions ── */
+  .caption { position: absolute; z-index: 10; opacity: 0; pointer-events: none; will-change: opacity, transform;
+    text-shadow: 0 2px 28px rgba(0, 0, 0, .45); }
+  .caption h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(46px, 7vw, 108px); letter-spacing: -.012em; line-height: .98; }
+  .caption h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4.8vw, 74px); letter-spacing: -.01em; line-height: 1.02; }
+  .caption p { margin-top: 16px; font-size: clamp(14px, 1.2vw, 18px); font-weight: 300; line-height: 1.65; color: var(--text-dim); max-width: 38ch; }
+  .caption .k { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-size: 11.5px; letter-spacing: .34em;
+    text-transform: uppercase; color: var(--gold); }
+  .caption .k::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+  .cap-center { left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+  .cap-center p { margin-left: auto; margin-right: auto; }
+  .cap-bottom { left: 50%; bottom: 9vh; transform: translateX(-50%); text-align: center; width: min(92vw, 900px); }
+  .cap-bottom p { margin-left: auto; margin-right: auto; }
+  .cap-bl { left: 7vw; bottom: 14vh; max-width: min(660px, 86vw); }
+  .cap-br { right: 7vw; bottom: 14vh; max-width: min(640px, 86vw); text-align: right; }
+  .cap-br p { margin-left: auto; }
+  .cap-br .k { justify-content: flex-end; }
+  .cap-br .k::before { display: none; }
+  .cap-br .k::after { content: ""; width: 34px; height: 1px; background: var(--gold); }
+
+  .title-logo { width: clamp(230px, 27vw, 400px); display: block; margin: 0 auto; }
+  .title-sub { margin-top: 26px; font-size: 12px !important; letter-spacing: .42em; text-transform: uppercase; color: var(--gold) !important; max-width: none !important; }
+  .title-uni { margin-top: 10px !important; font-size: 13px !important; letter-spacing: .12em; }
+  @media (min-width: 600px) { .title-uni { white-space: nowrap; } }
+  /* soft dark halo so captions stay legible over bright rooms */
+  .cap-bl::before, .cap-br::before, .cap-bottom::before { content: ""; position: absolute; inset: -70px -110px; z-index: -1;
+    background: radial-gradient(closest-side, rgba(12, 10, 8, .55), rgba(12, 10, 8, 0)); pointer-events: none; }
+
+  #scroll-cue { position: absolute; bottom: 4.5vh; left: 50%; transform: translateX(-50%); z-index: 10; display: flex; flex-direction: column;
+    align-items: center; gap: 10px; color: var(--text-dim); font-size: 11px; letter-spacing: .32em; text-indent: .32em; text-transform: uppercase;
+    transition: opacity .5s ease; }
+  #scroll-cue::after { content: ""; width: 1px; height: 36px; background: linear-gradient(to bottom, var(--gold), transparent); animation: cue 1.8s ease-in-out infinite; }
+  @keyframes cue { 0%, 100% { transform: translateY(0); opacity: 1; } 50% { transform: translateY(8px); opacity: .4; } }
+
+  .rating { display: inline-flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 13px; color: var(--text-dim); }
+  .rating .stars { color: var(--gold); letter-spacing: 3px; font-size: 15px; }
+  .rating b { color: var(--text); font-weight: 500; }
+  .btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; justify-content: center; }
+  .btn { pointer-events: auto; display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; font-size: 12.5px; letter-spacing: .16em;
+    text-transform: uppercase; font-weight: 500; transition: background .3s, border-color .3s, color .3s; }
+  .btn-gold { background: var(--gold); color: var(--bg); text-shadow: none; }
+  .btn-gold:hover { background: var(--gold-bright); }
+  .btn-ghost { border: 1px solid rgba(244, 237, 227, .35); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--text); }
+  .btn svg { width: 16px; height: 16px; }
+
+  /* ── brand page (below the film) ── */
+  .bp { position: relative; padding: 15vh 7vw; max-width: 1440px; margin: 0 auto; }
+  .bp .kicker { display: flex; align-items: center; gap: 14px; font-size: 11.5px; letter-spacing: .34em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+  .bp .kicker::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+  .bp h2 { font-family: var(--serif); font-weight: 400; letter-spacing: -.01em; line-height: 1.02; font-size: clamp(38px, 5vw, 76px); }
+  .bp p.lead { margin-top: 22px; color: var(--text-dim); font-weight: 300; font-size: clamp(14px, 1.2vw, 17.5px); line-height: 1.8; max-width: 46ch; }
+  .bp .more { display: inline-flex; gap: 10px; align-items: center; margin-top: 30px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+    color: var(--gold); border-bottom: 1px solid rgba(233, 180, 105, .4); padding-bottom: 6px; }
+  .bp .more:hover { border-color: var(--gold); }
+  [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2, .6, .2, 1), transform .9s cubic-bezier(.2, .6, .2, 1); }
+  [data-reveal].in { opacity: 1; transform: none; }
+
+  .bp-manifesto { text-align: center; padding: 24vh 7vw 18vh; }
+  .bp-manifesto .kicker { justify-content: center; }
+  .bp-manifesto .kicker::after { content: ""; width: 34px; height: 1px; background: var(--gold); }
+  .bp-manifesto h2 { font-size: clamp(46px, 8vw, 128px); max-width: 14ch; margin: 0 auto; }
+  .bp-manifesto p.lead { margin: 30px auto 0; text-align: center; }
+
+  .bp-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 7vw; align-items: center; }
+  .bp-split figure { position: relative; }
+  .bp-split img { width: 100%; display: block;
+    -webkit-mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 64%, transparent 100%);
+            mask-image: radial-gradient(ellipse 92% 92% at 50% 50%, #000 64%, transparent 100%); }
+  .bp-split figcaption { margin-top: 14px; font-size: 12px; letter-spacing: .08em; color: rgba(244, 237, 227, .45); }
+  .bp-split.flip > :first-child { order: 2; }
+  .num-tag { font-family: var(--serif); font-size: 18px; color: var(--gold); margin-right: 6px; }
+
+  .bp-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4vw; text-align: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 9vh 0; }
+  .bp-stats .num { font-family: var(--serif); font-weight: 400; font-size: clamp(54px, 6.4vw, 104px); line-height: 1; color: var(--gold); }
+  .bp-stats .lbl { margin-top: 12px; font-size: 11px; letter-spacing: .26em; text-transform: uppercase; color: var(--text-dim); }
+
+  .bp-brands { display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; align-items: start; }
+  .bp-brands table { width: 100%; border-collapse: collapse; }
+  .bp-brands td { padding: 18px 6px; border-bottom: 1px solid var(--line); font-size: clamp(13px, 1.1vw, 16px); }
+  .bp-brands td:first-child { font-family: var(--serif); font-size: clamp(20px, 1.8vw, 26px); letter-spacing: .02em; }
+  .bp-brands td:last-child { text-align: right; color: var(--text-dim); font-weight: 300; }
+
+  .bp-reviews .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 4vw; flex-wrap: wrap; margin-bottom: 7vh; }
+  .score { display: flex; align-items: center; gap: 22px; }
+  .score .big { font-family: var(--serif); font-size: clamp(70px, 8vw, 120px); line-height: .9; color: var(--gold); }
+  .score .stars { color: var(--gold); font-size: 20px; letter-spacing: 4px; }
+  .score small { display: block; margin-top: 8px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); }
+  .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2vw; }
+  .quote { border: 1px solid var(--line); padding: 38px 34px; background: linear-gradient(160deg, rgba(233, 180, 105, .05), transparent 60%); }
+  .quote .stars { color: var(--gold); letter-spacing: 3px; font-size: 13px; }
+  .quote blockquote { margin-top: 20px; font-family: var(--serif); font-size: clamp(22px, 2vw, 30px); line-height: 1.25; }
+  .quote cite { display: block; margin-top: 24px; font-style: normal; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--text-dim); }
+
+  .bp-gallery { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-top: 7vh; }
+  .bp-gallery figure { position: relative; overflow: hidden; }
+  .bp-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 1.2s cubic-bezier(.2, .6, .2, 1); }
+  .bp-gallery figure:hover img { transform: scale(1.04); }
+  .bp-gallery figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 22px 18px; font-size: 13px; letter-spacing: .04em;
+    background: linear-gradient(to top, rgba(12, 10, 8, .85), transparent); }
+  .bp-gallery .g1 { grid-column: span 7; aspect-ratio: 4/3; }
+  .bp-gallery .g2 { grid-column: span 5; aspect-ratio: 4/5; }
+  .bp-gallery .g3 { grid-column: span 5; aspect-ratio: 1/1; }
+  .bp-gallery .g4 { grid-column: span 7; aspect-ratio: 16/10; }
+
+  .bp-cta { position: relative; text-align: center; padding: 26vh 7vw; overflow: hidden; isolation: isolate; max-width: none; }
+  .bp-cta::before { content: ""; position: absolute; inset: 0; z-index: -2; background: url(media/showroom.webp) center/cover; opacity: .55; }
+  .bp-cta::after { content: ""; position: absolute; inset: 0; z-index: -1; background:
+      linear-gradient(to bottom, var(--bg) 0%, rgba(12, 10, 8, .55) 30%, rgba(12, 10, 8, .55) 70%, var(--bg) 100%); }
+  .bp-cta .kicker { justify-content: center; }
+  .bp-cta .kicker::after { content: ""; width: 34px; height: 1px; background: var(--gold); }
+  .bp-cta h2 { font-size: clamp(46px, 7vw, 112px); }
+  .bp-cta p.lead { margin: 26px auto 0; text-align: center; }
+
+  footer.bp-footer { border-top: 1px solid var(--line); padding: 10vh 7vw 6vh; }
+  .bp-footer .cols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 5vw; max-width: 1440px; margin: 0 auto; }
+  .bp-footer img { height: 46px; }
+  .bp-footer h4 { font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; font-weight: 500; }
+  .bp-footer a, .bp-footer span { display: block; color: var(--text-dim); font-size: 14px; font-weight: 300; margin-bottom: 10px; line-height: 1.5; }
+  .bp-footer a:hover { color: var(--text); }
+  .bp-footer .fine { margin-top: 9vh; text-align: center; font-size: 11px; letter-spacing: .2em; color: rgba(244, 237, 227, .32); text-transform: uppercase; }
+
+  /* mobile menu (same as the inner pages, see css/site.css) */
+  .burger { display: none; width: 42px; height: 42px; border: 1px solid var(--line); background: rgba(12, 10, 8, .35); color: var(--text); cursor: pointer; }
+  .burger span { display: block; width: 18px; height: 1px; background: currentColor; margin: 5px auto; transition: transform .3s, opacity .3s; }
+  body.menu-open .burger span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  body.menu-open .burger span:nth-child(2) { opacity: 0; }
+  body.menu-open .burger span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+  #mnav { position: fixed; inset: 0; z-index: 70; background: rgba(12, 10, 8, .97); display: flex; flex-direction: column; justify-content: center;
+    gap: 4px; padding: 0 7vw; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .35s, visibility .35s; }
+  body.menu-open #mnav { opacity: 1; visibility: visible; pointer-events: auto; }
+  #mnav a { font-family: var(--serif); font-size: clamp(30px, 8vw, 46px); line-height: 1.3; color: var(--text); }
+  #mnav a.on { color: var(--gold); }
+  #mnav .small { margin-top: 30px; font-size: 14px; color: var(--text-dim); line-height: 1.9; }
+  .bp-footer .legal { max-width: 1440px; margin: 8vh auto 0; padding-top: 3vh; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
+    justify-content: space-between; gap: 14px; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 237, 227, .36); }
+  .bp-footer .legal a { display: inline; margin: 0 0 0 22px; font-size: 11px; color: rgba(244, 237, 227, .5); }
+  .bp-gallery figure > a { display: block; height: 100%; }
+  #brandnav .tel, #brandnav .navcta { white-space: nowrap; }
+  @media (max-width: 1440px) { #brandnav .tel { display: none !important; } }
+  @media (max-width: 1180px) { #brandnav .links { display: none !important; } .burger { display: block; } }
+  @media (max-width: 860px) {
+    .cap-bl, .cap-br { left: 6vw; right: 6vw; bottom: 5vh; max-width: none; text-align: left; }
+    .caption h2 { font-size: clamp(30px, 8.6vw, 42px); }
+    .caption p { font-size: 14px; margin-top: 10px; line-height: 1.55; }
+    .caption .k { margin-bottom: 10px; font-size: 10.5px; }
+    .cap-bottom { bottom: 5vh; }
+    .cap-br p { margin-left: 0; }
+    .cap-br .k { justify-content: flex-start; }
+    .cap-br .k::after { display: none; }
+    .cap-br .k::before { display: block; }
+    .bp-split, .bp-brands { grid-template-columns: 1fr; gap: 6vh; }
+    .bp-split.flip > :first-child { order: 0; }
+    .bp-stats { grid-template-columns: 1fr 1fr; row-gap: 7vh; }
+    .quotes { grid-template-columns: 1fr; }
+    .bp-gallery figure { grid-column: span 12 !important; }
+    .bp-footer .cols { grid-template-columns: 1fr 1fr; }
+    #brandnav .logo img { height: 34px; }
+    #brandnav .navcta { padding: 9px 14px; font-size: 11px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <img src="media/logo-white.svg" alt="esKale">
+  <div class="bar"><i id="loadbar"></i></div>
+</div>
+
+<nav id="brandnav" class="start" aria-label="Navigation principale">
+  <a class="logo" href="#top" aria-label="esKale, accueil"><img src="media/logo-white.svg" alt="esKale Design Intérieur"></a>
+  <div class="links">
+    <a class="l" href="agence.html">L'agence</a><a class="l" href="cuisines.html">Cuisines</a><a class="l" href="ameublement.html">Ameublement</a>
+    <a class="l" href="decoration.html">Décoration</a><a class="l" href="boutique.html">Boutique</a><a class="l" href="realisations.html">Réalisations</a>
+    <a class="l" href="blog.html">Blog</a><a class="l" href="contact.html">Contact</a>
+  </div>
+  <div class="right">
+    <a class="tel" href="tel:+33231340880">02 31 34 08 80</a>
+    <a class="navcta" href="contact.html">Rendez-vous</a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<nav id="mnav" aria-label="Menu mobile">
+  <a href="index.html" class="on">Accueil</a><a href="agence.html">L'agence</a><a href="cuisines.html">Cuisines</a><a href="ameublement.html">Ameublement</a>
+  <a href="decoration.html">Décoration</a><a href="boutique.html">Boutique</a><a href="realisations.html">Réalisations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+  <p class="small">4 allée de la Verte Vallée, 14000 Caen<br><a href="tel:+33231340880" style="font-size:14px;font-family:Poppins">02 31 34 08 80</a></p>
+</nav>
+
+<div id="track">
+  <div id="stage">
+    <canvas id="film" aria-hidden="true"></canvas>
+    <div id="vignette"></div>
+
+    <!-- House tour where every empty room furnishes itself as you scroll
+         (film/tour_furnish.json): entrée 0–.095 · salle à manger .095–.285 ·
+         salon .285–.476 · séjour .476–.666 · cuisine .666–.854 · showroom .854–1 -->
+
+    <!-- darkens the bright villa facade under the opening title -->
+    <div class="caption cap-full" data-in="-0.05" data-hold="0.0" data-out="0.045"></div>
+
+    <!-- opening title — visible at scroll 0 -->
+    <div class="caption cap-center" data-in="-0.05" data-hold="0.0" data-out="0.028">
+      <img class="title-logo" src="media/logo-white.svg" alt="esKale Design Intérieur">
+      <p class="title-sub">Créateur d'intérieur · Caen</p>
+      <p class="title-uni">Cuisines · Ameublement · Décoration · Boutique</p>
+    </div>
+
+    <!-- walking up to the door -->
+    <div class="caption cap-bl" data-in="0.030" data-hold="0.050" data-out="0.082">
+      <p class="k">La visite</p>
+      <h2>Entrez,<br><em>c'est ouvert.</em></h2>
+      <p>Poussez la porte, puis faites défiler : chaque pièce prend vie sous vos yeux.</p>
+    </div>
+
+    <!-- dining room furnishes itself -->
+    <div class="caption cap-br" data-in="0.170" data-hold="0.235" data-out="0.282">
+      <p class="k">Décoration d'intérieur</p>
+      <h2>La salle<br>à manger.</h2>
+      <p>Papier peint, suspensions en rotin, velours : la pièce se compose sous vos yeux.</p>
+    </div>
+
+    <!-- living room: the bookcase is built -->
+    <div class="caption cap-bl" data-in="0.360" data-hold="0.425" data-out="0.472">
+      <p class="k">Ameublement sur mesure</p>
+      <h2>Le salon.</h2>
+      <p>La bibliothèque se monte étagère par étagère, posée au millimètre.</p>
+    </div>
+
+    <!-- living area furnished from the boutique -->
+    <div class="caption cap-br" data-in="0.550" data-hold="0.615" data-out="0.662">
+      <p class="k">La boutique</p>
+      <h2>Le séjour.</h2>
+      <p>Miroirs, luminaires et mobilier Ronda Design, Ferm Living… sélectionnés dans notre boutique.</p>
+    </div>
+
+    <!-- kitchen is installed -->
+    <div class="caption cap-bl" data-in="0.740" data-hold="0.805" data-out="0.850">
+      <p class="k">Cuisines sur mesure</p>
+      <h2>La cuisine.</h2>
+      <p>Caissons, îlot, marbre, cuisson : installée par nos artisans.</p>
+    </div>
+
+    <!-- showroom opens — final card -->
+    <div class="caption cap-bottom" data-in="0.925" data-hold="0.980" data-out="1.1">
+      <h1>Faites escale<br>chez <em>esKale.</em></h1>
+      <div class="rating"><span class="stars">★★★★★</span><span><b>5,0</b> · 70 avis Google</span></div>
+      <div class="btns">
+        <a class="btn btn-gold" href="#rdv">Prendre rendez-vous
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+        <a class="btn btn-ghost" href="#realisations">Nos réalisations</a>
+      </div>
+    </div>
+
+    <div id="scroll-cue">Faites défiler</div>
+  </div>
+</div>
+
+<!-- ═══════════════ brand page ═══════════════ -->
+
+<section class="bp bp-manifesto" id="manifeste">
+  <div data-reveal>
+    <p class="kicker">esKale · Design intérieur</p>
+    <h2>Votre intérieur<br>est <em>unique.</em></h2>
+    <p class="lead">Créer, agencer, décorer — à votre image. Depuis notre showroom de Caen, pour toute la Normandie.</p>
+  </div>
+</section>
+
+<section class="bp" id="agence">
+  <div class="bp-split">
+    <div data-reveal>
+      <p class="kicker">L'agence</p>
+      <h2>Une équipe,<br>de l'esquisse à la pose.</h2>
+      <p class="lead">Fondée par Karine Bosquet, esKale réunit designers et artisans sous un même toit. Emerine dessine, Cédric orchestre, Bruno pose — au millimètre.</p>
+      <a class="more" href="agence.html">Rencontrer l'équipe →</a>
+    </div>
+    <figure data-reveal>
+      <img src="media/agence.webp" alt="Vitrines toute hauteur en bois et verre éclairées par LED, cuisine vert Muschio" loading="lazy">
+      <figcaption>Cuisine vert Muschio — pièce maîtresse de notre ancien showroom</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="bp" id="cuisines">
+  <div class="bp-split flip">
+    <div data-reveal>
+      <p class="kicker"><span class="num-tag">01</span>Cuisines sur mesure</p>
+      <h2>La cuisine,<br>cœur de la maison.</h2>
+      <p class="lead">Design ou plus traditionnelle, dessinée autour de votre façon de cuisiner. Cesar, Arredo3, Bora, Miele : le meilleur, assemblé pour vous.</p>
+      <a class="more" href="cuisines.html">Voir nos cuisines →</a>
+    </div>
+    <figure data-reveal><img src="media/univers-cuisines.webp" alt="Îlot en marbre vert et cuisine blanche sur la côte de Nacre" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="bp" id="ameublement">
+  <div class="bp-split">
+    <div data-reveal>
+      <p class="kicker"><span class="num-tag">02</span>Ameublement sur mesure</p>
+      <h2>Pensé pour<br>votre mur.</h2>
+      <p class="lead">Bibliothèques, dressings, meubles TV, bureaux : chaque pièce est conçue pour son espace, puis fabriquée et posée par nos soins.</p>
+      <a class="more" href="ameublement.html">Voir l'ameublement →</a>
+    </div>
+    <figure data-reveal><img src="media/univers-ameublement.webp" alt="Bibliothèque sur mesure en bois et métal noir dans un salon" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="bp" id="decoration">
+  <div class="bp-split flip">
+    <div data-reveal>
+      <p class="kicker"><span class="num-tag">03</span>Décoration d'intérieur</p>
+      <h2>Des intérieurs<br>qui vous ressemblent.</h2>
+      <p class="lead">Couleurs, matières, luminaires et objets : nous composons chaque pièce comme une histoire, de la villa normande à l'appartement en bord de mer.</p>
+      <a class="more" href="decoration.html">Voir la décoration →</a>
+    </div>
+    <figure data-reveal><img src="media/univers-decoration.webp" alt="Salle à manger avec suspensions en rotin et chaises en velours rouille" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="bp" id="boutique">
+  <div class="bp-split">
+    <div data-reveal>
+      <p class="kicker"><span class="num-tag">04</span>La boutique</p>
+      <h2>Le design,<br>à emporter.</h2>
+      <p class="lead">Mobilier, luminaires, miroirs et accessoires sélectionnés chez Ferm Living, Ronda Design et d'autres maisons — à découvrir au showroom.</p>
+      <a class="more" href="boutique.html">Visiter la boutique →</a>
+    </div>
+    <figure data-reveal><img src="media/univers-boutique.webp" alt="Mobilier design, miroirs ronds et suspensions Ronda Design" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="bp">
+  <div class="bp-stats">
+    <div data-reveal><div class="num">5,0</div><div class="lbl">Note Google</div></div>
+    <div data-reveal><div class="num">70</div><div class="lbl">Avis cinq étoiles</div></div>
+    <div data-reveal><div class="num">44</div><div class="lbl">Réalisations en ligne</div></div>
+    <div data-reveal><div class="num">8</div><div class="lbl">Marques partenaires</div></div>
+  </div>
+</section>
+
+<section class="bp" id="marques">
+  <div class="bp-brands">
+    <div data-reveal>
+      <p class="kicker">Nos marques</p>
+      <h2>Le meilleur<br>de l'Europe.</h2>
+      <p class="lead">Des fabricants italiens et européens choisis pour la qualité de leurs matières et la précision de leurs finitions.</p>
+    </div>
+    <div data-reveal>
+      <table>
+        <tr><td>Cesar</td><td>Cuisines italiennes</td></tr>
+        <tr><td>Arredo3</td><td>Cuisines italiennes</td></tr>
+        <tr><td>Bora</td><td>Tables de cuisson aspirantes</td></tr>
+        <tr><td>Miele</td><td>Électroménager haut de gamme</td></tr>
+        <tr><td>Laminam</td><td>Grandes dalles céramiques</td></tr>
+        <tr><td>Dekton</td><td>Surfaces ultracompactes</td></tr>
+        <tr><td>Ferm Living</td><td>Mobilier &amp; décoration</td></tr>
+        <tr><td>Ronda Design</td><td>Mobilier &amp; luminaires</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="bp bp-reviews" id="avis">
+  <div class="head" data-reveal>
+    <div>
+      <p class="kicker">Ils nous ont confié leur projet</p>
+      <h2>Cinq étoiles,<br>soixante-dix fois.</h2>
+    </div>
+    <div class="score">
+      <div class="big">5,0</div>
+      <div><div class="stars">★★★★★</div><small>70 avis Google</small></div>
+    </div>
+  </div>
+  <div class="quotes">
+    <figure class="quote" data-reveal>
+      <div class="stars">★★★★★</div>
+      <blockquote>« Quand une cuisiniste tutoie les étoiles ! »</blockquote>
+      <cite>Pascal · Avis Google</cite>
+    </figure>
+    <figure class="quote" data-reveal>
+      <div class="stars">★★★★★</div>
+      <blockquote>« Nous sommes absolument ravis d'avoir confié notre projet de cuisine à Emerine… »</blockquote>
+      <cite>Philippe G. · Avis Google</cite>
+    </figure>
+    <figure class="quote" data-reveal>
+      <div class="stars">★★★★★</div>
+      <blockquote>« Très bons professionnels. »</blockquote>
+      <cite>Jean-Luc P. · Avis Google</cite>
+    </figure>
+  </div>
+  <a class="more" data-reveal href="https://www.google.com/maps/place/?q=place_id:ChIJudBLx7RvCkgRGV9dXZvAIks" target="_blank" rel="noopener">Lire les 70 avis sur Google →</a>
+</section>
+
+<section class="bp" id="realisations">
+  <div data-reveal>
+    <p class="kicker">Nos réalisations</p>
+    <h2>Chaque projet<br>est une signature.</h2>
+  </div>
+  <div class="bp-gallery">
+    <figure class="g1" data-reveal><a href="realisations/Cuisine-haut-de-gamme-a-caen-laque-mate-noyer-dekton-rem.html"><img src="media/real-honfleur.webp" alt="Cuisine haut de gamme à Honfleur" loading="lazy"><figcaption>Honfleur — laque mate, noyer &amp; Dekton</figcaption></a></figure>
+    <figure class="g2" data-reveal><a href="realisations/Cuisine-haut-de-gamme-laque-metallisee.html"><img src="media/real-unit.webp" alt="Cuisine UNIT par Cesar" loading="lazy"><figcaption>Au fil du temps — UNIT par Cesar</figcaption></a></figure>
+    <figure class="g3" data-reveal><a href="realisations/Cuisine-italienne-haut-de-gamme-sur-mesure-a-caen-eskale-design-interieur.html"><img src="media/real-italienne.webp" alt="Cuisine italienne sur mesure à Caen" loading="lazy"><figcaption>Caen — cuisine italienne sur mesure</figcaption></a></figure>
+    <figure class="g4" data-reveal><a href="realisations/Cuisine-haut-de-gamme-a-cabourg-laque-mate-bois-bronze-eskale.html"><img src="media/real-cabourg.webp" alt="Cuisine et meuble TV à Cabourg" loading="lazy"><figcaption>Cabourg — laque mate, bois &amp; bronze</figcaption></a></figure>
+  </div>
+  <a class="more" data-reveal href="realisations.html">Voir les 44 réalisations →</a>
+</section>
+
+<section class="bp bp-cta" id="rdv">
+  <div data-reveal>
+    <p class="kicker">Le showroom</p>
+    <h2>Faites escale<br>au <em>showroom.</em></h2>
+    <p class="lead">4 allée de la Verte Vallée, 14000 Caen<br>Lundi 14h – 18h · Mardi au samedi 10h – 18h</p>
+    <div class="btns">
+      <a class="btn btn-gold" href="contact.html">Prendre rendez-vous
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a>
+      <a class="btn btn-ghost" href="tel:+33231340880">02 31 34 08 80</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bp-footer">
+  <div class="cols">
+    <div>
+      <img src="media/logo-white.svg" alt="esKale Design Intérieur">
+      <span style="margin-top:18px;max-width:30ch">Cuisiniste et designer d'intérieur à Caen. Cuisines, ameublement, décoration et boutique.</span>
+    </div>
+    <div><h4>Univers</h4><a href="cuisines.html">Cuisines sur mesure</a><a href="ameublement.html">Ameublement</a><a href="decoration.html">Décoration</a><a href="boutique.html">Boutique</a><a href="prestations.html">Tarifs &amp; fonctionnement</a></div>
+    <div><h4>Showroom</h4><span>4 allée de la Verte Vallée<br>14000 Caen</span><a href="tel:+33231340880">02 31 34 08 80</a><a href="mailto:contact@eskale-design.fr">contact@eskale-design.fr</a><span>Lun. 14h–18h · Mar.–sam. 10h–18h</span></div>
+    <div><h4>esKale</h4><a href="agence.html">L'agence</a><a href="realisations.html">Réalisations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+      <a href="https://www.instagram.com/eskaledesign/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/eskaledesign/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.pinterest.fr/bosquetkarine/" target="_blank" rel="noopener">Pinterest</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 esKale Design Intérieur · Caen · Photos Alexandre Argy</span>
+    <span><a href="mentions-legales.html">Mentions légales</a><a href="donnees-personnelles.html">Données personnelles</a><a href="plan-du-site.html">Plan du site</a></span></div>
+</footer>
+
+<script src="main.js"></script>
+<script src="js/site.js"></script>
+<script>
+  // reveal-on-scroll (from the skill's brand-sections library)
+  const io = new IntersectionObserver(
+    (es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")),
+    { threshold: 0.18 }
+  );
+  document.querySelectorAll("[data-reveal]").forEach((el) => io.observe(el));
+  const revealNow = () => document.querySelectorAll("[data-reveal]:not(.in)").forEach((el) => {
+    const r = el.getBoundingClientRect();
+    if (r.top < innerHeight * 0.92 && r.bottom > 0) el.classList.add("in");
+  });
+  addEventListener("scroll", revealNow, { passive: true });
+  revealNow();
+
+  // nav: hide its logo under the opening title, go solid after the film
+  const nav = document.getElementById("brandnav");
+  const filmEnd = () => document.getElementById("track").offsetHeight - innerHeight;
+  const navState = () => {
+    const p = scrollY / filmEnd();
+    // hide the nav logo under the opening title and while the showroom's own
+    // illuminated "esKale" sign is on screen (no double logo)
+    nav.classList.toggle("start", p < 0.03 || (p > 0.87 && p < 0.985));
+    nav.classList.toggle("solid", scrollY > filmEnd() * 0.985);
+  };
+  addEventListener("scroll", navState, { passive: true });
+  navState();
+
+  // in-page anchors that point into the film area scroll to the top
+  document.querySelector('a[href="#top"]').addEventListener("click", (e) => { e.preventDefault(); scrollTo({ top: 0 }); });
+</script>
+</body>
+</html>
