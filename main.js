@@ -87,7 +87,7 @@ function manageWindow(center) {
 
 async function preload() {
   const { count } = state;
-  const EAGER = Math.min(Math.ceil(count * 0.15), 80);
+  const EAGER = Math.min(Math.ceil(count * 0.06), 30); // the hero is the first screen; the film keeps loading behind it
 
   // eager: fetch the opening chapter and decode its start — gates the loader
   let done = 0;
@@ -102,6 +102,7 @@ async function preload() {
     )
   );
   await decode(0);
+  if (window.heroReady) await window.heroReady; // hero images in: the first screen is complete when the loader lifts
   state.ready = true;
   loader.classList.add("done");
 
@@ -156,8 +157,10 @@ function drawFrame(i) {
 /* ── scroll mapping ────────────────────────────────────── */
 
 function progress() {
+  // the film starts after the hero section: measure from the top of #track
   const max = track.offsetHeight - window.innerHeight;
-  return max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+  const y = window.scrollY - track.offsetTop;
+  return max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
 }
 
 function updateCaptions(p) {

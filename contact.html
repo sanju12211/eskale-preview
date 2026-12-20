@@ -3,58 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — esKale Design Intérieur, Caen</title>
+<title>Rendez-vous &amp; contact — esKale Design Intérieur, Caen</title>
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact — esKale Design Intérieur, Caen">
-<meta property="og:description" content="Contactez esKale pour votre projet de cuisine, d&#x27;ameublement ou de décoration : showroom au 4 allée de la Verte Vallée à Caen, 02 31 34 08 80.">
+<meta property="og:title" content="Rendez-vous &amp; contact — esKale Design Intérieur, Caen">
+<meta property="og:description" content="Prenez rendez-vous avec esKale : au showroom de Caen, chez vous ou par téléphone. Choisissez votre créneau en ligne, nous vous rappelons sous 24 h. 02 31 34 08 80.">
 <meta property="og:image" content="https://sanju12211.github.io/eskale-preview/media/showroom.webp">
 <meta property="og:url" content="https://sanju12211.github.io/eskale-preview/contact.html">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Contactez esKale pour votre projet de cuisine, d&#x27;ameublement ou de décoration : showroom au 4 allée de la Verte Vallée à Caen, 02 31 34 08 80.">
+<meta name="description" content="Prenez rendez-vous avec esKale : au showroom de Caen, chez vous ou par téléphone. Choisissez votre créneau en ligne, nous vous rappelons sous 24 h. 02 31 34 08 80.">
 <link rel="icon" type="image/png" href="media/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/menu.css">
 </head>
-<body>
+<body data-page="contact">
 <header id="brandnav">
   <a class="logo" href="index.html" aria-label="esKale, accueil"><img src="media/logo-white.svg" alt="esKale Design Intérieur"></a>
-  <nav class="links" aria-label="Navigation principale"><a class="l" href="agence.html">L'agence</a><a class="l" href="cuisines.html">Cuisines</a><a class="l" href="ameublement.html">Ameublement</a><a class="l" href="decoration.html">Décoration</a><a class="l" href="boutique.html">Boutique</a><a class="l" href="realisations.html">Réalisations</a><a class="l" href="blog.html">Blog</a><a class="l on" href="contact.html">Contact</a></nav>
   <div class="right">
     <a class="tel" href="tel:+33231340880">02 31 34 08 80</a>
-    <a class="navcta" href="contact.html">Rendez-vous</a>
-    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <a class="navcta" href="contact.html#rdv">Rendez-vous</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="megamenu" aria-label="Menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="txt">Menu</span></button>
   </div>
 </header>
-<nav id="mnav" aria-label="Menu mobile">
-  <a href="index.html">Accueil</a><a class="" href="agence.html">L'agence</a><a class="" href="cuisines.html">Cuisines</a><a class="" href="ameublement.html">Ameublement</a><a class="" href="decoration.html">Décoration</a><a class="" href="boutique.html">Boutique</a><a class="" href="realisations.html">Réalisations</a><a class="" href="blog.html">Blog</a><a class="on" href="contact.html">Contact</a>
-  <p class="small">4 allée de la Verte Vallée, 14000 Caen<br><a href="tel:+33231340880" style="font-size:14px;font-family:Poppins">02 31 34 08 80</a></p>
-</nav>
 <main>
-<section class="page-hero plain "><div class="inner"><p class="crumbs"><a href="index.html">Accueil</a> / Contact</p><p class="kicker">Contact</p><h1>Nous contacter<br>pour un <em>projet.</em></h1><p class="lead">Un premier échange par téléphone pour connaître votre projet et vos délais, puis un rendez-vous au showroom ou directement chez vous.</p></div></section>
-<section class="sec tight"><div class="contact">
-  <form id="contact-form" class="form" data-reveal novalidate>
-    <div><label for="nom">Nom *</label><input id="nom" name="nom" required autocomplete="family-name"></div>
-    <div><label for="prenom">Prénom *</label><input id="prenom" name="prenom" required autocomplete="given-name"></div>
-    <div><label for="email">Adresse mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
-    <div><label for="telephone">Téléphone</label><input id="telephone" name="telephone" type="tel" autocomplete="tel"></div>
-    <div><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2"></div>
-    <div><label for="demande">Ma demande concerne *</label><select id="demande" name="demande" required>
-      <option value="">Choisir…</option><option>Conception d'une cuisine sur-mesure</option><option>Ameublement sur-mesure</option><option>Décoration d'intérieur</option><option>Boutique</option></select></div>
-    <div class="full"><label for="message">Message *</label><textarea id="message" name="message" required></textarea></div>
-    <div class="full"><label class="check"><input type="checkbox" name="rgpd" required> J’accepte que les informations saisies soient stockées et utilisées pour permettre la bonne prise en charge de ma demande (voir <a href="donnees-personnelles.html" style="color:var(--gold)">données personnelles</a>).</label></div>
-    <div class="full"><button class="btn btn-gold" type="submit">Envoyer ma demande <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button>
-      <p class="note">Votre messagerie s’ouvrira avec votre demande déjà rédigée.</p><p class="ok">Merci ! Il ne reste plus qu’à envoyer le message depuis votre messagerie.</p></div>
+<section class="page-hero plain "><div class="inner"><p class="crumbs"><a href="index.html">Accueil</a> / Rendez-vous</p><p class="kicker">Rendez-vous · Contact</p><h1>Parlons de<br>votre <em>projet.</em></h1><p class="lead">Choisissez votre créneau au showroom, chez vous ou par téléphone : nous vous rappelons sous 24 h ouvrées pour le confirmer. Étude gratuite, devis détaillé.</p></div></section>
+<section class="sec tight" id="rdv"><div class="rdv">
+  <form id="rdv-form" class="rdvf" novalidate data-endpoint="" data-mode="rdv">
+    <div class="rdv-modes" role="tablist" aria-label="Type de demande">
+      <button type="button" class="mode on" data-mode="rdv" role="tab" aria-selected="true">Prendre rendez-vous</button>
+      <button type="button" class="mode" data-mode="question" role="tab" aria-selected="false">Poser une question</button>
+    </div>
+    <ol class="rdv-steps" aria-hidden="true"><li class="on">Votre projet</li><li>Votre rendez-vous</li><li>Vos coordonnées</li></ol>
+    <fieldset class="step on" data-step="1" aria-label="Votre projet">
+      <h2 class="q">Votre projet concerne…</h2>
+      <div class="tiles"><label class="tile"><input type="radio" name="projet" value="Cuisine sur mesure"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="8"/><path d="M7 11V7h10v4M9 15h2M13 15h2"/></svg><b>Cuisine</b><small>sur mesure</small></span></label><label class="tile"><input type="radio" name="projet" value="Ameublement sur mesure"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18"/><path d="M4 9h16M4 15h16M12 9v12"/></svg><b>Ameublement</b><small>dressing, bibliothèque, TV</small></span></label><label class="tile"><input type="radio" name="projet" value="Décoration d&#x27;intérieur"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 12v9M8 21h8M4 4l2 2M20 4l-2 2"/></svg><b>Décoration</b><small>d&#x27;intérieur</small></span></label><label class="tile"><input type="radio" name="projet" value="Boutique"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 13H4z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Boutique</b><small>mobilier &amp; luminaires</small></span></label><label class="tile"><input type="radio" name="projet" value="Projet global"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><b>Projet global</b><small>plusieurs pièces</small></span></label></div>
+      <p class="lbl">Où en êtes-vous ?</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="avancement" value="Je réfléchis"><span>Je réfléchis</span></label>
+        <label class="chip"><input type="radio" name="avancement" value="J’ai des plans ou des mesures"><span>J’ai des plans ou des mesures</span></label>
+        <label class="chip"><input type="radio" name="avancement" value="Travaux dans moins de 6 mois"><span>Travaux dans moins de 6 mois</span></label>
+        <label class="chip"><input type="radio" name="avancement" value="C’est urgent"><span>C’est urgent</span></label>
+      </div>
+      <div class="nav-btns"><button type="button" class="btn btn-gold next">Continuer <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
+    </fieldset>
+    <fieldset class="step" data-step="2" aria-label="Votre rendez-vous">
+      <h2 class="q">Quand souhaitez-vous<br>nous rencontrer ?</h2>
+      <p class="lbl" style="margin-top:0">Où ?</p>
+      <div class="chips">
+        <label class="chip"><input type="radio" name="lieu" value="Au showroom" checked><span>Au showroom, à Caen</span></label>
+        <label class="chip"><input type="radio" name="lieu" value="Chez moi"><span>Chez moi</span></label>
+        <label class="chip"><input type="radio" name="lieu" value="Par téléphone"><span>Par téléphone</span></label>
+      </div>
+      <p class="lbl">Quand ?</p>
+      <div class="when">
+        <div class="fl"><input type="date" id="date" name="date" required><label for="date">Date souhaitée</label></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <p class="hint">Lundi 14h – 18h · Mardi au samedi 10h – 18h. Chaque rendez-vous est confirmé par téléphone.</p>
+      <div class="nav-btns"><button type="button" class="btn btn-ghost prev">Retour</button><button type="button" class="btn btn-gold next">Continuer <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
+    </fieldset>
+    <fieldset class="step" data-step="3" aria-label="Vos coordonnées">
+      <h2 class="q">Vos coordonnées</h2>
+      <div class="grid2">
+        <div class="fl"><input id="prenom" name="prenom" required autocomplete="given-name" placeholder=" "><label for="prenom">Prénom</label></div>
+        <div class="fl"><input id="nom" name="nom" required autocomplete="family-name" placeholder=" "><label for="nom">Nom</label></div>
+        <div class="fl"><input id="email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder=" "><label for="email">E-mail</label></div>
+        <div class="fl"><input id="telephone" name="telephone" type="tel" required autocomplete="tel" inputmode="tel" placeholder=" "><label for="telephone">Téléphone</label></div>
+        <div class="fl full"><input id="ville" name="ville" autocomplete="address-level2" placeholder=" "><label for="ville">Ville du projet (facultatif)</label></div>
+        <div class="fl full"><textarea id="message" name="message" rows="4" placeholder=" "></textarea><label for="message">Quelques mots sur votre projet (facultatif)</label></div>
+      </div>
+      <label class="check"><input type="checkbox" name="rgpd" required> J’accepte que ces informations soient utilisées pour traiter ma demande et me recontacter (voir <a href="donnees-personnelles.html">données personnelles</a>).</label>
+      <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="nav-btns"><button type="button" class="btn btn-ghost prev">Retour</button><button type="submit" class="btn btn-gold send"><span class="t">Confirmer ma demande</span> <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></button></div>
+    </fieldset>
+    <div class="rdv-done" hidden tabindex="-1"><p class="kicker">Demande envoyée</p><h2></h2><p class="msg"></p>
+      <div class="btns"><a class="btn btn-gold ics" href="#" hidden>Ajouter à mon agenda</a><a class="btn btn-ghost" href="realisations.html">Voir nos réalisations</a></div></div>
   </form>
-  <aside class="info" data-reveal>
-    <h3>esKale</h3>
-    <p>4 allée de la Verte Vallée<br>14000 Caen</p>
-    <a href="tel:+33231340880">02 31 34 08 80</a><a href="mailto:contact@eskale-design.fr">contact@eskale-design.fr</a>
-    <div class="hours"><p>Lundi : 14h00 – 18h00</p><p>Mardi au samedi : 10h00 – 18h00</p></div>
-    <div class="btns"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=4+all%C3%A9e+de+la+Verte+Vall%C3%A9e+14000+Caen" target="_blank" rel="noopener">Itinéraire <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div>
-    <img src="media/a/showroom-corner.webp" alt="Le showroom esKale à Caen" loading="lazy">
+  <aside class="rdv-side">
+    <div class="recap" data-reveal><h3>Votre demande</h3><p>Se remplit au fil de vos réponses.</p><div id="rdv-recap"></div></div>
+    <div class="reassure" data-reveal>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Réponse sous 24 h ouvrées</b>Karine ou Emerine vous rappelle pour confirmer.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span><b>Étude gratuite, devis détaillé</b>Chez vous ou à partir de vos plans.</span></div>
+      <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Showroom à Caen</b>4 allée de la Verte Vallée · Lun. 14h – 18h · Mar. – sam. 10h – 18h</span></div>
+    </div>
+    <div class="info" data-reveal><h3>Vous préférez appeler ?</h3><a href="tel:+33231340880">02 31 34 08 80</a><a href="mailto:contact@eskale-design.fr">contact@eskale-design.fr</a>
+      <div class="btns"><a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=4+all%C3%A9e+de+la+Verte+Vall%C3%A9e+14000+Caen" target="_blank" rel="noopener">Itinéraire <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 8h13M9 3l5 5-5 5"/></svg></a></div></div>
   </aside>
 </div></section>
 </main>
@@ -66,7 +102,7 @@
     </div>
     <div><h4>Univers</h4><a href="cuisines.html">Cuisines sur mesure</a><a href="ameublement.html">Ameublement</a><a href="decoration.html">Décoration</a><a href="boutique.html">Boutique</a><a href="prestations.html">Tarifs &amp; fonctionnement</a></div>
     <div><h4>Showroom</h4><span>4 allée de la Verte Vallée<br>14000 Caen</span><a href="tel:+33231340880">02 31 34 08 80</a><a href="mailto:contact@eskale-design.fr">contact@eskale-design.fr</a><span>Lun. 14h–18h · Mar.–sam. 10h–18h</span></div>
-    <div><h4>esKale</h4><a href="agence.html">L'agence</a><a href="realisations.html">Réalisations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
+    <div><h4>esKale</h4><a href="agence.html">L'agence</a><a href="showroom.html">Le showroom</a><a href="realisations.html">Réalisations</a><a href="blog.html">Blog</a><a href="contact.html">Contact</a>
       <a href="https://www.instagram.com/eskaledesign/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/eskaledesign/" target="_blank" rel="noopener">Facebook</a><a href="https://www.pinterest.fr/bosquetkarine/" target="_blank" rel="noopener">Pinterest</a></div>
   </div>
   <div class="legal"><span>© 2026 esKale Design Intérieur · Caen · Photos Alexandre Argy</span>
