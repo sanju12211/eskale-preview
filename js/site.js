@@ -6,8 +6,14 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
   // pages in realisations/ and blog/ sit one level down: read the prefix off the logo link
+  // on index.html the logo points to "#top", so fall back to this script's own src (js/site.js or ../js/site.js)
   const logo = $("#brandnav .logo");
-  const ROOT = logo ? (logo.getAttribute("href") || "").replace(/index\.html.*$/, "") : "";
+  const ROOT = (() => {
+    const h = logo ? (logo.getAttribute("href") || "") : "";
+    if (/index\.html/.test(h)) return h.replace(/index\.html.*$/, "");
+    const s = (document.currentScript && document.currentScript.getAttribute("src")) || "";
+    return s.replace(/js\/site\.js.*$/, "");
+  })();
   const PAGE = document.body.dataset.page || (location.pathname.split("/").pop() || "index.html").replace(/\.html$/, "");
 
   /* ── Menu: three little lines + "Menu", opens the animated full-screen menu ── */
