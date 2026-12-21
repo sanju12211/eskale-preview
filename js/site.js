@@ -315,7 +315,7 @@
         if (endpoint) {
           const fd = new FormData(form);
           fd.append("mode", mode);
-          const res = await fetch(endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } });
+          const res = await fetch(endpoint, { method: "POST", body: new URLSearchParams(fd), headers: { Accept: "application/json" } });   // urlencoded: lu tel quel par /api/rdv.js, PHP ($_POST), Formspree, Web3Forms…
           ok = res.ok;
         } else {
           await new Promise((r) => setTimeout(r, 900));   // demo: nothing is sent yet
