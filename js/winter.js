@@ -1,11 +1,14 @@
 /* esKale — EFFET HIVER (fêtes de fin d'année) : de vrais flocons, lents et
-   chaleureux, sur le premier écran de la page d'accueil. Ils s'estompent dès
-   que l'on fait défiler vers la visite.
+   chaleureux, sur toutes les pages du site. Pleine intensité sur le premier
+   écran, puis une neige plus légère et continue pendant la lecture. Sur la
+   page d'accueil, aucun flocon pendant la visite de la maison (#track) : la
+   neige reprend après la visite.
 
-   POUR LE RETIRER EN JANVIER : supprimer la ligne
-       <script src="js/winter.js"></script>
-   dans index.html (et le petit texte <p class="season"> s'il est encore là).
-   Rien d'autre à toucher. */
+   POUR LE RETIRER EN JANVIER (deux endroits, rien d'autre à toucher) :
+     1. film/tools/build_pages.py : WINTER = False, puis régénérer les pages
+        (les 69 pages perdent le script et le mot de saison du pied de page) ;
+     2. site/index.html : supprimer les trois lignes repérées « EFFET HIVER »
+        (<p class="season">, <p class="season-foot">, <script src="js/winter.js">). */
 (() => {
   "use strict";
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -96,12 +99,23 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     if (!sprites) makeSprites();
     if (!flakes.length) flakes = Array.from({ length: N }, () => spawn({}, false));
+    measure();
   }
 
-  // fade out as the hero leaves the screen (snow has no place inside the house)
+  // ── intensity along the page ──
+  // first screen: 1 · while reading: FLOOR (lighter, continuous) · homepage
+  // film (#track, the house tour): 0, then FLOOR again after the tour.
+  const FLOOR = 0.55;
+  const track = document.getElementById("track");
+  let trackEnd = 0;
+  function measure() { if (track) trackEnd = track.offsetTop + track.offsetHeight; }
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
   function updateAlpha() {
     const y = scrollY, h = H || innerHeight;
-    alpha = Math.min(1, Math.max(0, 1 - (y - h * 0.3) / (h * 0.55)));
+    const first = 1 - clamp01((y - h * 0.3) / (h * 0.55));          // 1 on the first screen, 0 once it has left
+    if (!track) { alpha = FLOOR + (1 - FLOOR) * first; return; }
+    const after = clamp01((y - (trackEnd - h * 0.25)) / (h * 0.6)); // 0 during the tour, 1 after it
+    alpha = Math.max(first, after * FLOOR);
   }
 
   let last = performance.now();
@@ -134,6 +148,7 @@
   }
 
   addEventListener("resize", resize);
+  addEventListener("load", measure);
   addEventListener("pointermove", (e) => { mx = (e.clientX / innerWidth - 0.5) * 2; }, { passive: true });
   document.addEventListener("visibilitychange", () => {
     running = !document.hidden;
